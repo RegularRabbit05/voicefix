@@ -43,7 +43,7 @@ public class Bot {
                         final List<VoiceChannel> channels = g.getVoiceChannels().stream()
                                 .filter(vc -> vc.getMembers().size() > 1)
                                 .filter(vc -> !isAnyBotIn(vc, botIds))
-                                .sorted(Comparator.comparingInt(vc -> vc.getMembers().size()))
+                                .sorted(Comparator.comparingInt(vc -> -vc.getMembers().size()))
                                 .limit(available.size()).toList();
                         for (int i = 0; i < channels.size(); i++) available.get(i).joinChannel(channels.get(i));
                     })
